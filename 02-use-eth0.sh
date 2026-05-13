@@ -1,6 +1,6 @@
 #!/bin/bash
 # rename ethernet back to eth0...
-# TODO: Not finished yet!
+# WARNING! For experienced users only! It may bork your network access to target machine!
 set -euo pipefail
 errx () {
 	echo "ERROR: $*" >&2
@@ -68,6 +68,5 @@ diff -u $f $tmp || confirm_overwrite $tmp $f
 for i in "${tdevs[@]}"; do
 	grep -q "$i" /etc/issue || echo "IP $i: \\4{$i}" | sudo tee -a /etc/issue
 done
-
 
 exit 0
